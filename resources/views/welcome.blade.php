@@ -4,12 +4,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Welcome</title>  
+        <title>{{ config('app.name', 'Laravel') }}</title>  
         
     </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
         <h2>Welcome</h2>
-        <h3>/superheroe</h3>
-        <h3>/universe</h3>
     </body>
 </html>

@@ -1,26 +1,38 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Models\Superheroe;
-use App\Models\Universe;
+use App\Http\Controllers\UniverseController;
+use App\Http\Controllers\SuperheroeController;
+
 
 Route::get('/', function (){
-    return view('welcome');
+    $superheroes = Superheroe::where('gender', 'Male')->get();
+
+
+     return response()->json([
+        'superheroes' => $superheroes
+    ]);
 });
+
+//Route::get('/universes', [UniverseController::class, 'index']);
+
+Route::resource('universes', UniverseController::class);
+
+Route::resource('superheroes', SuperheroeController::class);
+
 
 /*
 
 ******** SUPERHEROE ********
 
-*/
 
 Route::get('/superheroe', function (){
 
 //create
 
-    $superheroe = Superheroe::where('name','Batman')->first();
-    if(!$superheroe){
-        $superheroe = Superheroe::create([
+    $superheroes = Superheroe::where('name','Batman')->first();
+    if(!$superheroes){
+        $superheroes = Superheroe::create([
             'name' => 'Batman',
             'real_name' => 'Bruce Wayne',
             'gender' => 'Male',
@@ -28,9 +40,9 @@ Route::get('/superheroe', function (){
         ]);
     }
 
-    $superheroe = Superheroe::where('name', 'Wonder Woman')->first();
-    if(!$superheroe){
-        $superheroe = Superheroe::create([
+    $superheroes = Superheroe::where('name', 'Wonder Woman')->first();
+    if(!$superheroes){
+        $superheroes = Superheroe::create([
             'name' => 'Wonder Woman',
             'real_name' => 'Diana Prince',
             'gender' => 'Female',
@@ -38,9 +50,9 @@ Route::get('/superheroe', function (){
         ]);
     }
 
-    $superheroe = Superheroe::where('name', 'Spiderman')->first();
-    if(!$superheroe){
-        $superheroe = Superheroe::create([
+    $superheroes = Superheroe::where('name', 'Spiderman')->first();
+    if(!$superheroes){
+        $superheroes = Superheroe::create([
             'name' => 'Spiderman',
             'real_name' => 'Peter Parker',
             'gender' => 'Male',
@@ -48,9 +60,9 @@ Route::get('/superheroe', function (){
         ]);
     }
 
-    $superheroe = Superheroe::where('name', 'Iron Man')->first();
-    if(!$superheroe){
-        $superheroe = Superheroe::create([
+    $superheroes = Superheroe::where('name', 'Iron Man')->first();
+    if(!$superheroes){
+        $superheroes = Superheroe::create([
             'name' => 'Iron Man',
             'real_name' => 'Tony Stark',
             'gender' => 'Male',
@@ -59,52 +71,52 @@ Route::get('/superheroe', function (){
     }
 
 // UPDATE Spiderman
-    /*$superheroe = Superheroe::where('name','Spiderman')->first();
-    if($superheroe){
-        $superheroe->update([
+    $superheroes = Superheroe::where('name','Spiderman')->first();
+    if($superheroes){
+        $superheroes->update([
             'real_name' => 'Peter Benjamin Parker'
         ]);
-    }*/
+    
 
-    /*$superheroe = Superheroe::where('name','Iron Man')->first();
-    if($superheroe){
-        $superheroe->update([
+    $superheroes = Superheroe::where('name','Iron Man')->first();
+    if($superheroes){
+        $superheroes->update([
             'universe_id' => 4
         ]);
-    }*/
+    
 
         
 //read
-    $superheroe = Superheroe::with('universe')->get();
+    $superheroes = Superheroe::with('universe')->get();
 
     //Buscar superhéroe por ID
-    /*$superheroe = Superheroe::with('universe')->find(1);*/
+    $superheroes = Superheroe::with('universe')->find(1);
 
     //Obtener solo superhéroes de un universo
-    /*$superheroes = Superheroe::where('universe_id', 2)->get();*/
+    $superheroes = Superheroe::where('universe_id', 2)->get();
     
     //Obtner según género male/female
-    /*$superheroe = Superheroe::where('gender', 'male')->get();*/
+    $superheroes = Superheroe::where('gender', 'male')->get();
 
     return response()->json([
-        'superheroe' => $superheroe
+        'superheroes' => $superheroes
     ]);
 });
 
 
-/*
+
 
 ******** UNIVERSE ********
 
 
-*/
+
 
 Route::get('/universe', function (){
 
 //crate
-    $universe = Universe::where('universe', 'U6')->first();
-    if(!$universe){
-        $universe = Universe::create([
+    $universes = Universe::where('universe', 'U6')->first();
+    if(!$universes){
+        $universes = Universe::create([
             'universe' => 'U6',
             'company' => 'Marvel',
             'age' => 'Modern'
@@ -113,26 +125,24 @@ Route::get('/universe', function (){
 
 
 // UPDATE U1
-    /*$universe = Universe::where('universe','U1')->first();
-    if($universe){
-        $universe->update([
+    $universes = Universe::where('universe','U1')->first();
+    if($universes){
+        $universes->update([
             'age' => 'Golden'
         ]);
-    }*/
+
 
 //read
-    $universes = Universe::with('superheroe')->get();
+    $universes = Universe::with('superheroes')->get();
 
-    //Buscar universo por nombre
-    /*$universe = Universe::where('universe','U1')->first();*/
+    Buscar universo por nombre
+    $universes = Universe::where('universe','U1')->first();
 
-    //Buscar universo por ID
-    /*$universe = Universe::where('universe','U1')->first();*/
+    Buscar universo por ID
+    $universes = Universe::where('universe','U1')->first();
     
-    //Obtener universos Marvel/DC
-    /*$universes = Universe::where('company','Marvel')->get()*/
+    Obtener universos Marvel/DC
+    $universes = Universe::where('company','Marvel')->get()
+    
 
-    return response()->json([
-        'universe' => $universe
-    ]);
-});
+*/
