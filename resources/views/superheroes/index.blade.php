@@ -10,14 +10,21 @@
     <body>
         {{-- <p>{{ $superheroes }}</p> --}}
 
+        <h1>All Superheroes</h1>
+
+        <br>
+        
+        <a href="{{ route('superheroes.create') }}">Create Superhero</a>
+        
+        <br><br>
+
         <table>
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Name</th>
-                    <th>Real Name</th>
                     <th>Gender</th>
-                    <th>Universe_id</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -26,9 +33,10 @@
                     <tr>
                         <td>{{ $superhero->id }}</td>
                         <td>{{ $superhero->name }}</td>
-                        <td>{{ $superhero->real_name }}</td>
                         <td>{{ $superhero->gender }}</td>
-                        <td>{{ $superhero->universe_id }}</td>
+                        <td>
+                            <a href="{{ route('superheroes.show', $superhero->id) }}">View</a>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

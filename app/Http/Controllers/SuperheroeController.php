@@ -49,7 +49,8 @@ class SuperheroeController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $superheroes = Superheroe::findOrFail($id);
+        return view('superheroes.show', compact('superheroes'));
     }
 
     /**
@@ -57,7 +58,9 @@ class SuperheroeController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $superheroes = Superheroe::findOrFail($id);
+        $universes = Universe::all();
+        return view('superheroes.edit', compact('superheroes', 'universes'));
     }
 
     /**
@@ -65,7 +68,16 @@ class SuperheroeController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $superheroes = Superheroe::findOrFail($id);
+
+        $superheroes->update([
+            'name' => $request->name,
+            'real_name' => $request->real_name,
+            'gender' => $request->gender,
+            'universe_id' => $request->universe_id
+        ]);
+
+        return redirect()->route('superheroes.show', $superheroes->id);
     }
 
     /**
@@ -73,6 +85,12 @@ class SuperheroeController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $superheroes = Superheroe::findOrFail($id);
+
+        $universes = Universe::where('id', $superheroes->universe_id)->first();
+
+        $superheroes->delete();
+
+        return redirect()->route('superheroes.index');
     }
 }

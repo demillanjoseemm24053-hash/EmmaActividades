@@ -10,13 +10,21 @@
     <body>
         {{-- <p>{{ $universes }}</p> --}}
 
+        <h1>All Universes</h1>
+
+        <br>
+
+        <a href="{{ route('universes.create') }}">Create Universe</a>
+
+        <br><br>
+
         <table>
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Name</th>
                     <th>Company</th>
-                    <th>Age</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -26,7 +34,9 @@
                         <td>{{ $universe->id }}</td>
                         <td>{{ $universe->universe }}</td>
                         <td>{{ $universe->Company }}</td>
-                        <td>{{ $universe->age }}</td>
+                        <td>
+                            <a href="{{ route('universes.show', $universe->id) }}">View</a>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
